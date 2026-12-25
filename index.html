@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Обучение</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Обучение"><link rel="apple-touch-icon" href="znachok.png"><link rel="icon" href="znachok.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;place-items:center;padding:24px;background:#f5f6f6;color:#1d1f20;font:19px/1.45 -apple-system,"Segoe UI",sans-serif}
+main{width:100%;max-width:420px}h1{font-size:34px;line-height:1.15;margin:0 0 10px}p{margin:0 0 20px}label{display:block;font-weight:600;margin-bottom:8px}
+input,button{width:100%;min-height:56px;border-radius:14px;font:inherit}input{border:2px solid #8b9294;background:#fff;color:inherit;padding:0 16px;font-size:22px;margin-bottom:12px}button{border:0;background:#1d1f20;color:#fff;font-weight:700}
+input:focus-visible,button:focus-visible{outline:3px solid #c98a00;outline-offset:3px}
+.pol{height:10px;border-radius:5px;background:#dcdfe0;overflow:hidden;margin-bottom:12px}.pol i{display:block;height:100%;width:100%;background:#c98a00;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.osh{color:#a3221a;font-weight:600}[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){body{background:#161819;color:#f1f3f3}input{background:#222526;border-color:#7d8587}button{background:#f1f3f3;color:#161819}.pol{background:#34393a}.osh{color:#ff9b92}}
+</style></head><body><main>
+<h1>Обучение и путешествие</h1>
+<form id="f" hidden><label for="k">Код доступа</label><input id="k" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Открыть</button></form>
+<div id="z"><p id="s" role="status">Открываю…</p><div class="pol" id="pol" hidden><i></i></div></div>
+<p class="osh" id="o" role="alert"></p><button id="p" hidden>Попробовать ещё раз</button>
+</main><script>
+(function(){
+var $=function(i){return document.getElementById(i)},sw=navigator.serviceWorker;
+function osh(t){$('z').hidden=true;$('o').textContent=t;$('p').hidden=false}
+$('p').onclick=function(){location.reload()};
+if(!sw||!window.DecompressionStream||!window.crypto||!crypto.subtle){osh(window.isSecureContext===false?'Откройте страницу по адресу, который начинается с https.':'Обновите iPadOS или iOS до версии 16.4 или новее и откройте страницу в Safari.');$('p').hidden=true;return}
+function spr(m,f){return new Promise(function(ok,ne){sw.ready.then(function(r){var c=new MessageChannel();c.port1.onmessage=function(e){var d=e.data;if(d.oshibka)return ne(new Error(d.oshibka));if(f&&!d.gotovo)return f(d);ok(d)};r.active.postMessage(m,[c.port2])})})}
+function voyti(){$('f').hidden=true;$('z').hidden=false;$('pol').hidden=false;$('o').textContent='';
+ return spr({t:'skachat'},function(d){$('s').textContent='Сохраняю на устройство: '+Math.round(d.g/1e6)+' из '+Math.round(d.vsego/1e6)+' МБ';$('pol').firstChild.style.transform='scaleX('+d.g/d.vsego+')'}).then(function(){location.reload()}).catch(function(){osh('Загрузка прервалась. Проверьте интернет: сохранённое не пропадёт.')})}
+function kod(k){return spr({t:'kod',kod:k.toLowerCase().replace(/[^a-z0-9]/g,'')}).then(function(r){return r.ok})}
+function forma(t){$('z').hidden=true;$('f').hidden=false;$('o').textContent=t||'';$('k').focus()}
+$('f').onsubmit=function(e){e.preventDefault();$('o').textContent='';var k=$('k').value;kod(k).then(function(ok){if(!ok)return forma('Код не подошёл. Проверьте буквы и цифры.');history.replaceState(null,'',location.pathname+'#'+k.toLowerCase().replace(/[^a-z0-9-]/g,''));voyti()})};
+sw.register('sw.js').then(function(){return sw.ready}).then(function(){if(sw.controller)return;return new Promise(function(r){sw.addEventListener('controllerchange',r,{once:true});setTimeout(r,3000)})}).then(function(){return spr({t:'est'})}).then(function(r){
+ if(r.ok)return voyti();var h=decodeURIComponent(location.hash.slice(1));if(!h)return forma();return kod(h).then(function(ok){return ok?voyti():forma('Код из ссылки не подошёл. Введите его вручную.')})}).catch(function(){osh('Не открылось. Проверьте интернет и попробуйте ещё раз.')});
+})();
+</script></body></html>
